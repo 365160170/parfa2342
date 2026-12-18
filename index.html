@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Mi colección de perfumes: qué usar según ocasión, clima y hora.">
+<title>¿Qué perfume me pongo hoy?</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="preload" href="./fonts/big-shoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/app.css">
+<script type="module" src="./js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+  <symbol id="i-shelf" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.7 3.7 0 0 1 17.5 18z"/></symbol>
+</svg>
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#hoy" data-tab="hoy"><svg><use href="#i-today"/></svg><span>Hoy</span></a>
+  <a href="#coleccion" data-tab="coleccion"><svg><use href="#i-shelf"/></svg><span>Colección</span></a>
+  <a href="#comparar" data-tab="comparar"><svg><use href="#i-compare"/></svg><span>Comparar</span></a>
+  <a href="#guia" data-tab="guia"><svg><use href="#i-guide"/></svg><span>Guía</span></a>
+</nav>
+
+<main>
+  <section id="view-hoy" class="view" aria-labelledby="hero-name">
+    <div class="hero" id="hero">
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+      <div class="hero-top">
+        <button class="wx" id="wx" type="button" aria-label="Cambiar clima"><svg><use href="#i-cloud"/></svg><span id="wx-label">Clima…</span></button>
+        <div class="seg" role="group" aria-label="Momento del día">
+          <button type="button" data-moment="day">Día</button>
+          <button type="button" data-moment="night">Noche</button>
+        </div>
+      </div>
+      <div class="hero-body">
+        <h1 class="hero-name" id="hero-name"></h1>
+        <p class="hero-meta" id="hero-meta"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-open" href="#hoy">Ver ficha</a>
+          <button class="btn btn-quiet" id="hero-compare" type="button">Comparar top 3</button>
+        </div>
+      </div>
+    </div>
+    <div class="occ-bar">
+      <button class="chip chip-tune" id="tune" type="button" aria-label="Ajustar preferencias"><svg><use href="#i-tune"/></svg><span>Ajustar</span><i class="dot" id="tune-dot" hidden></i></button>
+      <div class="rail occ-rail" id="occ-rail" role="radiogroup" aria-label="Ocasión"></div>
+    </div>
+    <div id="rows"></div>
+    <p class="fine">La afinidad es una estimación comparativa, no una probabilidad de cumplidos. Las recomendaciones son orientativas.</p>
+  </section>
+
+  <section id="view-coleccion" class="view" aria-labelledby="h-coleccion" hidden>
+    <header class="page-head">
+      <h2 id="h-coleccion">Mi colección</h2>
+      <p class="count" id="count"></p>
+    </header>
+    <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="search" placeholder="Nombre, marca o nota" aria-label="Buscar perfume" autocomplete="off"></label>
+    <div class="rail filter-rail" id="filters" role="group" aria-label="Filtrar"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="view-comparar" class="view" aria-labelledby="h-comparar" hidden>
+    <header class="page-head"><h2 id="h-comparar">Comparar</h2><p class="sub">Con la ocasión, clima y momento elegidos en Hoy.</p></header>
+    <div class="pickers">
+      <label>Perfume 1<select id="comp1"></select></label>
+      <label>Perfume 2<select id="comp2"></select></label>
+      <label>Perfume 3<select id="comp3"></select></label>
+    </div>
+    <div class="table-wrap" id="comparison"></div>
+  </section>
+
+  <section id="view-guia" class="view" aria-labelledby="h-guia" hidden>
+    <header class="page-head"><h2 id="h-guia">Guía</h2></header>
+    <h3 class="row-title">Por ocasión</h3>
+    <div class="table-wrap"><table class="occ-table"><thead><tr><th scope="col">Ocasión</th><th scope="col">Primera opción</th><th scope="col">Alternativa</th></tr></thead><tbody id="occ-table"></tbody></table></div>
+    <h3 class="row-title">Calendario anual</h3>
+    <p class="sub">Orientado a Aguascalientes; en marzo y octubre manda la temperatura del día.</p>
+    <div class="legend"><span><i class="m cold"></i>Frío</span><span><i class="m hot"></i>Calor</span><span><i class="m all"></i>Versátil</span><span><i class="m"></i>Fuera de temporada</span></div>
+    <div class="table-wrap"><table class="cal"><thead><tr id="cal-head"></tr></thead><tbody id="cal-body"></tbody></table></div>
+    <h3 class="row-title">Antes de aplicar</h3>
+    <p class="prose">Empieza con pocas atomizaciones, sobre todo en interiores, y ajusta a la intensidad real en tu piel. Evita perfume para gimnasio si el espacio es cerrado o hay personas sensibles.</p>
+    <h3 class="row-title">Variantes por confirmar</h3>
+    <p class="prose">Se toman como referencia Versace Eros EDT, Nautica Voyage EDT y Armaf Club de Nuit Intense Man. Mandarin Sky se interpreta como Armaf Odyssey Mandarin Sky EDP. Notas y usos cambian según la versión. Puntuaciones, meses y atomizaciones son recomendaciones propias, no mediciones.</p>
+    <details class="sources"><summary>Fuentes de las referencias olfativas</summary><ul id="sources"></ul></details>
+  </section>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-inner" id="sheet-body"></div>
+</dialog>
+
+<dialog class="sheet" id="tune-sheet" aria-labelledby="tune-title">
+  <div class="sheet-inner">
+    <div class="sheet-head"><h2 id="tune-title">Ajustar</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg><use href="#i-close"/></svg></button></div>
+    <div class="fields">
+      <fieldset><legend>Clima</legend><div class="opts" data-field="weatherMode"></div></fieldset>
+      <fieldset><legend>¿Qué quieres transmitir?</legend><div class="opts" data-field="impact"></div></fieldset>
+      <fieldset><legend>Tipo de espacio</legend><div class="opts" data-field="space"></div></fieldset>
+      <fieldset><legend>Estilo olfativo</legend><div class="opts" data-field="scent"></div></fieldset>
+    </div>
+    <button class="btn btn-primary btn-block" type="button" data-close>Listo</button>
+  </div>
+</dialog>
+</body>
+</html>

@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-18T02:34:28.215Z",
         "reason": "Claude: throwaway miniature brainstorm mockup, not shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "D:/perfum/index.html"
+        ],
+        "createdAt": "2026-12-18T02:52:33.615Z",
+        "reason": "Claude: .table-wrap is a scroll container; its table cells carry 12px padding"
       }
     ]
   }
