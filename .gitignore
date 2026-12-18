@@ -1,0 +1,5 @@
+.superpowers/
+.impeccable/tmp/
+.impeccable/mocks/
+.impeccable/review/
+node_modules/
