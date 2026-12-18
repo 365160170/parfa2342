@@ -46,10 +46,11 @@ function tile(p, { pct, brand } = {}) {
   const fav = favorites.includes(p.id);
   return `<a class="tile" href="#perfume/${p.id}" style="--acc:${p.accent}" aria-label="${esc(p.name)}${pct != null ? `, ${pct}% de afinidad` : ""}">${artImg(p)}
     ${brand && fav ? `<span class="fav-mark" aria-hidden="true"><svg><use href="#i-star"/></svg></span>` : ""}
+    <span class="tile-poster" aria-hidden="true" style="--pw:${Math.max(...p.name.split(" ").map(w => w.length))}">${esc(p.name)}</span>
     <span class="tile-info"><span class="tile-name">${esc(p.name)}</span>
     ${pct != null ? `<span class="tile-pct">${pct}%</span>` : ""}
     ${brand ? `<span class="tile-brand">${esc(p.brand)}</span>` : ""}
-    <span class="tile-more">${esc(p.family)}</span></span></a>`;
+    <span class="tile-more">${esc(p.family)} · ${esc(p.notes)}</span></span></a>`;
 }
 
 // --- Hoy ---
@@ -65,7 +66,12 @@ function renderToday() {
   const list = rank(ctx), top = list[0], p = top.p, o = occasionById(ctx.occasion);
   document.documentElement.style.setProperty("--acc", p.accent);
   $("hero").style.setProperty("--acc", p.accent);
-  $("hero-art").style.backgroundImage = `url("${p.art}")`;
+  const art = $("hero-art");
+  art.classList.remove("has-art"); art.style.backgroundImage = "";
+  art.innerHTML = `<span class="hero-poster">${esc(p.name.split(" ").join("\n"))}</span>`;
+  const img = new Image();
+  img.onload = () => { if ($("hero-name").textContent !== p.name) return; art.style.backgroundImage = `url("${p.art}")`; art.classList.add("has-art"); };
+  img.src = p.art;
   $("hero-name").textContent = p.name;
   $("hero-meta").innerHTML = `<strong>${top.pct}%</strong> afinidad estimada · ${esc(p.profile)} · <strong>${dose(p, ctx)}</strong> atomizaciones`;
   $("hero-open").href = `#perfume/${p.id}`;
@@ -79,7 +85,7 @@ function renderToday() {
   if (favs.length) rows.push(`<div class="row"><div class="row-head"><h2 class="row-title">Tus favoritos</h2></div><div class="rail tiles">${favs.map(x => tile(x.p, { pct: x.pct })).join("")}</div></div>`);
   for (const oc of otherOccasions()) {
     const r = rank({ ...ctx, occasion: oc.id }).slice(0, 6);
-    rows.push(`<div class="row"><div class="row-head"><h2 class="row-title">${esc(oc.label)}</h2><button type="button" data-occasion="${oc.id}">Elegir</button></div><div class="rail tiles">${r.map(x => tile(x.p, { pct: x.pct })).join("")}</div></div>`);
+    rows.push(`<div class="row"><div class="row-head"><h2 class="row-title">${esc(oc.label)}</h2><button type="button" data-occasion="${oc.id}">Usar esta ocasión</button></div><div class="rail tiles">${r.map(x => tile(x.p, { pct: x.pct })).join("")}</div></div>`);
   }
   $("rows").innerHTML = rows.join("");
   markFocus();
@@ -91,7 +97,7 @@ function updateToday() {
 
 // Movimiento firma en touch: la tarjeta alineada al inicio de cada fila queda enfocada.
 function markFocus() {
-  if (!touch.matches) return;
+  if (!touch.matches) { document.querySelector("#rows .tiles .tile")?.classList.add("is-focus"); return; }
   document.querySelectorAll("#rows .tiles").forEach(rail => {
     const left = rail.getBoundingClientRect().left + 16;
     let best = null, d = Infinity;
@@ -212,6 +218,8 @@ $("sheet").addEventListener("close", () => {
 });
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 document.addEventListener("error", e => { if (e.target.matches?.("img[data-art]")) e.target.remove(); }, true);
+const focusTile = t => { for (const s of t.parentElement.children) s.classList.toggle("is-focus", s === t); };
+document.addEventListener("pointerover", e => { const t = e.target.closest?.(".tiles .tile"); if (t && e.pointerType === "mouse") focusTile(t); });
 document.addEventListener("focusin", e => { const t = e.target.closest?.(".tile"); if (!t?.closest(".tiles")) return; for (const s of t.parentElement.children) s.classList.toggle("is-focus", s === t); });
 document.addEventListener("scrollend", e => { if (e.target.classList?.contains("tiles")) markFocus(); }, true);
 addEventListener("hashchange", route);

@@ -1,5 +1,5 @@
 // Sube la versión al cambiar archivos para que el celular descargue lo nuevo.
-const CACHE = "perfumes-v1";
+const CACHE = "perfumes-v2";
 const SHELL = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/data.js", "./js/score.js", "./js/weather.js",
   "./fonts/big-shoulders-latin.woff2", "./fonts/figtree-latin.woff2", "./manifest.webmanifest",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png"];
