@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: ¿Qué perfume me pongo hoy?",
+  "extensions": {
+    "colorMeta": {
+      "night-ground": { "role": "neutral", "displayName": "Night Ground", "canonical": "#0b0e13", "tonalRamp": ["#05070a", "#0b0e13", "#151922", "#1f2430", "#2a3040", "#4a5263", "#8c929d", "#ecedef"] },
+      "surface-1": { "role": "neutral", "displayName": "Surface 1", "canonical": "#151922", "tonalRamp": ["#05070a", "#0b0e13", "#151922", "#1f2430", "#2a3040", "#4a5263", "#8c929d", "#ecedef"] },
+      "surface-2": { "role": "neutral", "displayName": "Surface 2", "canonical": "#1f2430", "tonalRamp": ["#05070a", "#0b0e13", "#151922", "#1f2430", "#2a3040", "#4a5263", "#8c929d", "#ecedef"] },
+      "surface-3": { "role": "neutral", "displayName": "Surface 3", "canonical": "#2a3040", "tonalRamp": ["#05070a", "#0b0e13", "#151922", "#1f2430", "#2a3040", "#4a5263", "#8c929d", "#ecedef"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#2a3040", "tonalRamp": ["#05070a", "#0b0e13", "#151922", "#1f2430", "#2a3040", "#4a5263", "#8c929d", "#ecedef"] },
+      "cool-white": { "role": "neutral", "displayName": "Cool White", "canonical": "#ecedef", "tonalRamp": ["#1c1e22", "#34373d", "#50545c", "#6e737c", "#8c929d", "#b0b5bf", "#cfd2d8", "#ecedef"] },
+      "text-secondary": { "role": "neutral", "displayName": "Text Secondary", "canonical": "#b0b5bf", "tonalRamp": ["#1c1e22", "#34373d", "#50545c", "#6e737c", "#8c929d", "#b0b5bf", "#cfd2d8", "#ecedef"] },
+      "text-tertiary": { "role": "neutral", "displayName": "Text Tertiary", "canonical": "#8c929d", "tonalRamp": ["#1c1e22", "#34373d", "#50545c", "#6e737c", "#8c929d", "#b0b5bf", "#cfd2d8", "#ecedef"] },
+      "steel-accent": { "role": "primary", "displayName": "Perfume Accent (default Steel)", "canonical": "#8eaed0", "tonalRamp": ["#141c26", "#22303f", "#35485d", "#4d6680", "#6b89a8", "#8eaed0", "#b8cde3", "#e3ecf5"] },
+      "favorite-gold": { "role": "secondary", "displayName": "Favorite Gold", "canonical": "#f2c14e", "tonalRamp": ["#2a1f06", "#4a370c", "#6e5214", "#94701f", "#c0942f", "#f2c14e", "#f7d88f", "#fcf0d2"] },
+      "season-cold": { "role": "tertiary", "displayName": "Season Cold", "canonical": "#7ea3c9", "tonalRamp": ["#121a24", "#1f2d3d", "#30455c", "#47627f", "#6283a6", "#7ea3c9", "#adc5de", "#dfe9f3"] },
+      "season-hot": { "role": "tertiary", "displayName": "Season Hot", "canonical": "#d9a85b", "tonalRamp": ["#261a09", "#423013", "#634820", "#866331", "#ad8445", "#d9a85b", "#e8c896", "#f6eadb"] },
+      "season-all": { "role": "tertiary", "displayName": "Season All-year", "canonical": "#86ad8f", "tonalRamp": ["#131c15", "#213024", "#334837", "#4a654f", "#66896d", "#86ad8f", "#b3cbb8", "#e1ebe3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Today's pick in the hero; sheet title at clamp(44px,12vw,64px)." },
+      "headline": { "displayName": "Headline", "purpose": "Page heads; sheet head at 32px." },
+      "title": { "displayName": "Title", "purpose": "Row heads; compare column heads at 20px." },
+      "tile-name": { "displayName": "Tile Name", "purpose": "Name on a tile with art; no-art poster scales to tile width, capped 64px." },
+      "body": { "displayName": "Body", "purpose": "Prose and sheet text, max 65ch." },
+      "meta": { "displayName": "Meta", "purpose": "Affinity %, brand, counts, chips, tab labels; tabular numerals." },
+      "label": { "displayName": "Label", "purpose": "Table header cells and sheet section headings, uppercase." }
+    },
+    "shadows": [
+      { "name": "tile-hairline", "value": "0 0 0 1px rgba(255,255,255,.06)", "purpose": "Resting edge for every tile." },
+      { "name": "tile-focus", "value": "0 0 0 2px var(--acc), 0 10px 24px rgba(0,0,0,.45)", "purpose": "Focused tile only, paired with scale(1.05)." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.2,.8,.2,1)", "purpose": "Shared ease for tiles, hero cross-fade and sheets." },
+      { "name": "tile-focus", "value": "transform/opacity/box-shadow .35s var(--ease)", "purpose": "Tile scale, sibling dim, detail reveal." },
+      { "name": "hero-crossfade", "value": "opacity .45s var(--ease)", "purpose": "Hero art change when occasion changes." },
+      { "name": "sheet-in", "value": "translateY(40px)->0, opacity .4->1, .38s var(--ease)", "purpose": "Dialog entrance; backdrop fades .3s." },
+      { "name": "reduced-motion", "value": "animation:none; transition:none; no focus scale", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "desktop", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: Ver ficha, Listo.",
+      "html": "<button class=\"ds-btn-primary\">Ver ficha</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:8px;background:#ecedef;color:#0b0e13;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}.ds-btn-primary:hover{background:#fff}.ds-btn-primary:active{background:#cfd2d8}.ds-btn-primary:focus-visible{outline:2px solid #ecedef;outline-offset:2px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action over hero or sheet: Comparar top 3, Favorito, Fuente.",
+      "html": "<div style=\"background:#0b0e13;padding:16px\"><button class=\"ds-btn-quiet\">Comparar top 3</button></div>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:8px;background:rgba(236,237,239,.16);color:#ecedef;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}.ds-btn-quiet:active{background:rgba(236,237,239,.26)}.ds-btn-quiet:focus-visible{outline:2px solid #ecedef;outline-offset:2px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Occasion, filter and preference options; selected inverts to light.",
+      "html": "<div style=\"background:#0b0e13;padding:16px;display:flex;gap:8px\"><button class=\"ds-chip\" aria-checked=\"true\">Cita</button><button class=\"ds-chip\">Oficina</button><button class=\"ds-chip\">Fiesta</button></div>",
+      "css": ".ds-chip{min-height:44px;padding:0 15px;border-radius:99px;border:1px solid #2a3040;background:#151922;color:#b0b5bf;font:600 15px Figtree,system-ui,sans-serif;white-space:nowrap;cursor:pointer}.ds-chip:hover{border-color:#8c929d}.ds-chip[aria-checked=\"true\"]{background:#ecedef;border-color:#ecedef;color:#0b0e13}.ds-chip:focus-visible{outline:2px solid #ecedef;outline-offset:2px}"
+    },
+    {
+      "name": "Poster Tile (no-art state)",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "2:3 poster on the perfume accent with the name as a typographic title card; focus scales and rings in the accent.",
+      "html": "<div style=\"background:#0b0e13;padding:16px;display:flex;gap:8px\"><a href=\"#\" class=\"ds-tile\" style=\"--acc:#c98a5a\"><span class=\"ds-tile-poster\">Club de Nuit</span><span class=\"ds-tile-info\"><span class=\"ds-tile-pct\">86%</span></span></a><a href=\"#\" class=\"ds-tile\" style=\"--acc:#8eaed0\"><span class=\"ds-tile-poster\">Voyage</span><span class=\"ds-tile-info\"><span class=\"ds-tile-pct\">74%</span></span></a></div>",
+      "css": ".ds-tile{position:relative;display:block;width:132px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--acc);color:#ecedef;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1)}.ds-tile::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,19,0) 40%,rgba(11,14,19,.9) 100%)}.ds-tile-poster{position:absolute;left:9px;right:9px;top:10px;font:800 34px/.82 'Big Shoulders','Arial Narrow',sans-serif;text-transform:uppercase;color:color-mix(in oklab,var(--acc),#0b0e13 42%)}.ds-tile-info{position:absolute;z-index:1;left:10px;bottom:10px}.ds-tile-pct{font:600 13px Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-tile:hover,.ds-tile:focus-visible{transform:scale(1.05);box-shadow:0 0 0 2px var(--acc),0 10px 24px rgba(0,0,0,.45);outline:0}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Collection search; border brightens on focus.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg><input type=\"search\" placeholder=\"Nombre, marca o nota\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:8px;background:#151922;border:1px solid #2a3040;color:#8c929d;max-width:480px}.ds-search:focus-within{border-color:#b0b5bf}.ds-search input{flex:1;min-width:0;border:0;background:none;outline:0;font:16px Figtree,system-ui,sans-serif;color:#ecedef}.ds-search input::placeholder{color:#8c929d}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Four-tab bottom bar on phone; becomes a 96px left rail at 900px.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg><span>Hoy</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/></svg><span>Colección</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M8 4v16M16 4v16M4 8h8M12 16h8\"/></svg><span>Comparar</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 5h14M5 10h14M5 15h9M5 20h6\"/></svg><span>Guía</span></a></nav>",
+      "css": ".ds-tabs{display:flex;background:rgba(11,14,19,.94);backdrop-filter:blur(16px);border-top:1px solid #2a3040}.ds-tabs a{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8c929d;text-decoration:none;font:600 12px Figtree,system-ui,sans-serif;letter-spacing:.02em}.ds-tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-tabs a:hover{color:#ecedef}.ds-tabs a[aria-current=\"page\"]{color:#ecedef}.ds-tabs a[aria-current=\"page\"] svg{stroke-width:2.2}.ds-tabs a:focus-visible{outline:2px solid #ecedef;outline-offset:-2px}"
+    },
+    {
+      "name": "Segment",
+      "kind": "custom",
+      "refersTo": "segment",
+      "description": "Día/Noche toggle floating on the hero.",
+      "html": "<div style=\"background:#8eaed0;padding:16px\"><div class=\"ds-seg\"><button aria-pressed=\"true\">Día</button><button>Noche</button></div></div>",
+      "css": ".ds-seg{display:inline-flex;background:rgba(11,14,19,.74);backdrop-filter:blur(10px);border-radius:99px;padding:3px}.ds-seg button{min-height:44px;min-width:64px;border:0;border-radius:99px;background:transparent;color:#ecedef;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}.ds-seg button[aria-pressed=\"true\"]{background:#ecedef;color:#0b0e13}.ds-seg button:focus-visible{outline:2px solid #ecedef;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Shelf",
+    "overview": "The collection is presented as a streaming home screen at night. Today's pick is the featured title: a full-bleed wash in that perfume's own colour with its name set huge in condensed caps. Every other bottle waits below in horizontal rows of fixed-ratio poster tiles. The interface around it is a dark, cool, almost colourless stage, so the only saturated colour on screen belongs to the perfumes.\n\nDensity is phone-first and glanceable: one answer on open, chips to change the occasion, posters to browse, a bottom sheet for detail. Nothing asks for steps before the recommendation. On desktop the same world widens: the tab bar becomes a left rail and the hero art sits on the right 60% behind a mask fade.\n\nPerfume artwork is pending (see `art/PROMPTS.md`). The designed no-art state is a typographic title card: the tile, hero and sheet header fill with the perfume's accent, and the name is set as a poster in 800 condensed caps tinted a darker mix of the same accent. When a real image loads it replaces the poster; the title card is not a placeholder to hide but the shipping look until art exists.",
+    "keyCharacteristics": [
+      "Near-black blue-neutral ground with three surface steps; cool off-white text.",
+      "Per-perfume accent is the only saturated colour; it paints tiles, hero wash and focus ring.",
+      "Condensed 800 uppercase display for names and row heads, quiet Figtree for everything else.",
+      "2:3 poster tiles in snap-scrolling rails; focused tile scales up and siblings dim.",
+      "Bottom tab bar on phone, left rail at 900px and above."
+    ],
+    "rules": [
+      { "name": "The Only Colour Rule", "body": "The UI chrome stays neutral. Saturated colour comes from the perfume accent, plus gold for favorites and the three season hues inside the calendar. A new surface does not get its own brand colour.", "section": "colors" },
+      { "name": "The Light Selection Rule", "body": "Selected and primary states invert to Cool White fill with Night Ground text (primary button, selected chip, pressed segment). Selection is never shown by tinting with the accent.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Big Shoulders 800 uppercase is reserved for perfume names and section/page heads. Everything a user reads as information (numbers, notes, buttons, chips) is Figtree.", "section": "typography" },
+      { "name": "The Tabular Numbers Rule", "body": "Affinity percentages, weather and counts use `font-variant-numeric: tabular-nums`.", "section": "typography" },
+      { "name": "The Lift-On-Focus Rule", "body": "Only a focused tile casts a shadow. Everything else is flat at rest.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every perfume element's `--acc` from the perfume's own accent and let tiles, hero and focus ring read it.",
+      "Do keep the typographic title card as the no-art state until real artwork lands; the image hides it automatically.",
+      "Do invert to Cool White fill with Night Ground text for primary and selected states.",
+      "Do keep touch targets at 44px minimum and selects/inputs at 16px.",
+      "Do use the shared ease `cubic-bezier(.2,.8,.2,1)` and turn transforms and animations off under reduced motion."
+    ],
+    "donts": [
+      "Don't add a UI brand colour or tint chips and buttons with the accent; colour belongs to the perfumes.",
+      "Don't put drop shadows on cards, chips or buttons; only the focused tile lifts.",
+      "Don't set metadata, numbers or buttons in Big Shoulders.",
+      "Don't use store product photos as tile art.",
+      "Don't put small uppercase labels above headlines as eyebrows."
+    ]
+  }
+}

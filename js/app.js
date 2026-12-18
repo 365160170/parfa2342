@@ -91,9 +91,18 @@ function renderToday() {
   markFocus();
 }
 function updateToday() {
-  if (document.startViewTransition && !reduced.matches && !$("view-hoy").hidden) document.startViewTransition(renderToday);
-  else renderToday();
+  if (document.startViewTransition && !reduced.matches && !$("view-hoy").hidden) return document.startViewTransition(renderToday).updateCallbackDone;
+  renderToday();
 }
+
+// Los render reemplazan nodos con innerHTML: devolver el foco al equivalente nuevo.
+const FOCUS_ATTRS = ["data-occasion", "data-moment", "data-filter", "data-set", "data-fav", "href"];
+const focusKey = el => { const a = FOCUS_ATTRS.find(n => el?.hasAttribute?.(n)); return a && `[${a}="${CSS.escape(el.getAttribute(a))}"]`; };
+// shortcut: si el mismo perfume sale en varias filas, vuelve a la primera coincidencia.
+function refocus(key, scope = document) {
+  if (key && !document.activeElement?.matches?.(key)) scope.querySelector(key)?.focus({ preventScroll: true });
+}
+let sheetOpener = null;
 
 // Movimiento firma en touch: la tarjeta alineada al inicio de cada fila queda enfocada.
 function markFocus() {
@@ -178,7 +187,7 @@ function route() {
     const p = byId(h.slice(8));
     if (!p) return location.replace(`#${lastView}`);
     renderSheet(p);
-    if (!$("sheet").open) $("sheet").showModal();
+    if (!$("sheet").open) { sheetOpener = focusKey(document.activeElement); $("sheet").showModal(); }
     return;
   }
   if ($("sheet").open) $("sheet").close();
@@ -190,14 +199,17 @@ function route() {
   if (v === "hoy") renderToday();
   if (v === "coleccion") renderCollection();
   if (v === "comparar") renderCompare();
+  if (sheetOpener) { refocus(sheetOpener, $(`view-${v}`)); sheetOpener = null; }
 }
 
 // --- Eventos ---
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-occasion],[data-moment],[data-filter],[data-set],[data-fav],[data-close]");
   if (!t) return;
-  if (t.dataset.occasion) { ctx.occasion = t.dataset.occasion; persistCtx(); updateToday(); if (t.closest(".row-head")) window.scrollTo({ top: 0, behavior: reduced.matches ? "auto" : "smooth" }); }
-  else if (t.dataset.moment) { ctx.moment = t.dataset.moment; updateToday(); }
+  const key = document.activeElement === t ? focusKey(t) : null;
+  let done;
+  if (t.dataset.occasion) { ctx.occasion = t.dataset.occasion; persistCtx(); done = updateToday(); if (t.closest(".row-head")) window.scrollTo({ top: 0, behavior: reduced.matches ? "auto" : "smooth" }); }
+  else if (t.dataset.moment) { ctx.moment = t.dataset.moment; done = updateToday(); }
   else if (t.dataset.filter) { filter = t.dataset.filter; renderCollection(); }
   else if (t.dataset.set) {
     const [f, v] = t.dataset.set.split(":"); ctx[f] = v;
@@ -206,6 +218,7 @@ document.addEventListener("click", e => {
   }
   else if (t.dataset.fav) { toggleFav(t.dataset.fav); renderSheet(byId(t.dataset.fav)); }
   else if (t.hasAttribute("data-close")) t.closest("dialog").close();
+  Promise.resolve(done).then(() => refocus(key));
 });
 $("wx").addEventListener("click", () => { renderTune(); $("tune-sheet").showModal(); });
 $("tune").addEventListener("click", () => { renderTune(); $("tune-sheet").showModal(); });
@@ -213,8 +226,9 @@ $("hero-compare").addEventListener("click", () => { const top = rank(ctx); ["com
 ["comp1", "comp2", "comp3"].forEach(id => $(id).addEventListener("change", renderCompare));
 $("search").addEventListener("input", renderCollection);
 $("sheet").addEventListener("close", () => {
-  if (location.hash.startsWith("#perfume/")) location.replace(`#${lastView}`);
+  if (location.hash.startsWith("#perfume/")) return location.replace(`#${lastView}`); // route() re-renderiza y devuelve el foco
   if (lastView === "hoy") renderToday(); else if (lastView === "coleccion") renderCollection();
+  refocus(sheetOpener, $(`view-${lastView}`)); sheetOpener = null;
 });
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 document.addEventListener("error", e => { if (e.target.matches?.("img[data-art]")) e.target.remove(); }, true);
