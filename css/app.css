@@ -84,10 +84,11 @@ main{padding-bottom:calc(var(--tab-h) + var(--safe-b) + 24px)}
 .tile-more{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;max-height:0;overflow:hidden;opacity:0;font-size:13px;line-height:1.35;color:var(--text-2);transition:max-height .35s var(--ease),opacity .25s}
 .tile.is-focus{transform:scale(1.05);box-shadow:0 0 0 2px var(--acc),0 10px 24px rgba(0,0,0,.45);z-index:2}
 .tile.is-focus .tile-more{max-height:5.4em;opacity:1;margin-top:4px}
-.tiles:has(.is-focus) .tile:not(.is-focus){opacity:.55}
+/* sin arte el póster es el único nombre visible: atenuarlo lo deja bajo 3:1 */
+.tiles:has(.is-focus) .tile:not(.is-focus):has(img){opacity:.55}
 .tiles{margin-inline:0}
 .tile{container-type:inline-size}
-.tile-poster{position:absolute;left:9px;right:9px;top:10px;font:800 min(64px,calc((100cqi - 18px) / (var(--pw,8) * .47)))/.82 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:color-mix(in oklab,var(--acc),#0b0e13 42%)}
+.tile-poster{position:absolute;left:9px;right:9px;top:14px;font:800 min(60px,calc((100cqi - 18px) / (var(--pw,8) * .6)))/.9 var(--display);text-transform:uppercase;color:color-mix(in oklab,var(--acc),#0b0e13 80%)}
 .tile:has(img) .tile-poster{display:none}
 .tile:not(:has(img)) .tile-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .empty-row{padding:0 16px;color:var(--text-3);font-size:15px}
